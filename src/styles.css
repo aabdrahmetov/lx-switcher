@@ -1,7 +1,9 @@
 :root {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
-  color: #1f2937;
-  background: #f3f4f6;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  color: #18212b;
+  background:
+    radial-gradient(circle at top left, #fff4cf 0, transparent 28%),
+    linear-gradient(180deg, #f3efe4 0%, #efe7d7 100%);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -20,6 +22,7 @@ body,
 
 body {
   margin: 0;
+  background: transparent;
 }
 
 .layout {
@@ -27,52 +30,241 @@ body {
   box-sizing: border-box;
   display: grid;
   grid-template-rows: auto 1fr;
-  padding: 12px;
-  background: #f8fafc;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  gap: 12px;
+  padding: 18px;
+  background: rgba(252, 249, 242, 0.9);
+  border: 1px solid rgba(115, 92, 58, 0.16);
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
 }
 
 .topbar {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
-  margin-bottom: 10px;
+  gap: 16px;
+}
+
+.title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a6c3f;
 }
 
 h1 {
   margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: normal;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   line-height: 1.2;
 }
 
 button {
-  height: 30px;
-  padding: 0 12px;
+  height: 36px;
+  padding: 0 14px;
   font-size: 13px;
   font-weight: 600;
-  border-radius: 8px;
-  border: 1px solid #0f766e;
-  background: #0f766e;
+  border-radius: 999px;
+  border: 1px solid #254c63;
+  background: #254c63;
   color: #ffffff;
   cursor: pointer;
+  transition:
+    transform 120ms ease,
+    background 120ms ease;
 }
 
 button:hover {
-  background: #0d6a63;
+  background: #1c3a4c;
+  transform: translateY(-1px);
 }
 
 button:focus-visible {
-  outline: 2px solid #0f766e55;
+  outline: 2px solid #254c6355;
   outline-offset: 2px;
+}
+
+.settings-fab,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.settings-fab {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  font-size: 24px;
+  box-shadow: 0 16px 36px rgba(37, 76, 99, 0.22);
+  z-index: 2;
+}
+
+.settings-fab span {
+  transform: translateY(-1px);
+}
+
+.icon-button {
+  width: 36px;
+  min-width: 36px;
+}
+
+.modal-shell[hidden] {
+  display: none;
+}
+
+.modal-shell {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 33, 43, 0.34);
+  backdrop-filter: blur(8px);
+}
+
+.settings-modal {
+  position: absolute;
+  right: 18px;
+  bottom: 84px;
+  width: min(420px, calc(100% - 36px));
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(253, 249, 241, 0.98);
+  border: 1px solid rgba(115, 92, 58, 0.18);
+  box-shadow: 0 28px 60px rgba(48, 35, 15, 0.18);
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.status-panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 252, 245, 0.82);
+  border: 1px solid rgba(115, 92, 58, 0.16);
+}
+
+.status-panel strong,
+.status-panel span,
+.runtime-status {
+  min-width: 0;
+}
+
+.status-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7b6541;
+}
+
+.status-panel strong {
+  display: block;
+  font-size: 15px;
+}
+
+.shortcut-editor {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 247, 226, 0.88);
+  border: 1px solid rgba(188, 149, 76, 0.2);
+}
+
+.shortcut-draft,
+.shortcut-help {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #5f5036;
+}
+
+.shortcut-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.secondary-button {
+  border-color: rgba(37, 76, 99, 0.2);
+  background: rgba(255, 255, 255, 0.7);
+  color: #254c63;
+}
+
+.secondary-button:hover {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  transform: none;
+  opacity: 0.52;
+}
+
+button:disabled:hover {
+  background: inherit;
+}
+
+.runtime-status {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  background: #ebe4d6;
+  color: #314252;
+}
+
+.runtime-status[data-tone="success"] {
+  background: #d7ead7;
+  color: #1f5f37;
+}
+
+.runtime-status[data-tone="error"] {
+  background: #f3d9d4;
+  color: #8a2f22;
 }
 
 .panes {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 12px;
   min-height: 0;
 }
 
@@ -83,13 +275,21 @@ button:focus-visible {
   padding: 0;
 }
 
+.pane:first-child {
+  grid-column: 1;
+}
+
+.pane:last-child {
+  grid-column: 2;
+}
+
 .pane span {
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   font-size: 11px;
   line-height: 1.2;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  opacity: 0.7;
+  color: #7b6541;
 }
 
 textarea {
@@ -97,21 +297,43 @@ textarea {
   width: 100%;
   min-height: 0;
   resize: none;
-  padding: 10px 12px;
+  padding: 14px 16px;
   font-size: 14px;
-  line-height: 1.4;
-  border-radius: 8px;
-  border: 1px solid #d1d5db;
-  background: #ffffff;
+  line-height: 1.5;
+  border-radius: 14px;
+  border: 1px solid rgba(115, 92, 58, 0.22);
+  background: rgba(255, 255, 255, 0.88);
   color: #111827;
 }
 
 textarea:focus {
   outline: none;
-  border-color: #0f766e;
-  box-shadow: 0 0 0 2px #0f766e22;
+  border-color: #254c63;
+  box-shadow: 0 0 0 3px rgba(37, 76, 99, 0.14);
 }
 
 #output-text {
-  background: #f9fafb;
+  background: rgba(247, 243, 235, 0.95);
+}
+
+@media (max-width: 960px) {
+  .layout {
+    padding: 14px;
+  }
+
+  .status-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-fab {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .settings-modal {
+    right: 14px;
+    left: 14px;
+    bottom: 78px;
+    width: auto;
+  }
 }

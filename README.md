@@ -1,11 +1,10 @@
 # lx-switcher
 
-Minimal desktop text layout converter for Linux (Ubuntu), inspired by Punto Switcher.
+Desktop text layout converter for Linux (Ubuntu), inspired by Punto Switcher.
 
-`lx-switcher` lets you paste text typed in the wrong keyboard layout and instantly get corrected text:
-- Left panel: `Input`
-- Right panel: `Corrected`
-- `Swap` button: force reverse conversion direction
+`lx-switcher` now supports two workflows:
+- Select text in any X11 app and press `Ctrl+Alt+Space` to convert it in place.
+- Use the desktop window for manual paste-and-convert with live preview.
 
 ## Stack
 
@@ -13,12 +12,15 @@ Minimal desktop text layout converter for Linux (Ubuntu), inspired by Punto Swit
 - Vanilla TypeScript + Vite
 - Vitest for unit tests
 
-## Features (R1)
+## Features
 
 - Fast `ru <-> en` keyboard-layout conversion
 - Auto direction detection (`en->ru` / `ru->en`)
+- Global shortcut for in-place conversion in external X11 apps
+- Editable global shortcut in settings, saved between launches
+- Clipboard restore after shortcut-based conversion
+- Tray/background mode so the shortcut works after closing the window
 - Compact two-column desktop UI (baseline `900x560`)
-- No extra features beyond core conversion
 
 ## Requirements (Ubuntu)
 
@@ -59,6 +61,20 @@ npm install
 npm run tauri dev
 ```
 
+## Global shortcut workflow
+
+`v1` global conversion targets Linux `X11` sessions only.
+
+1. Start `lx-switcher`
+2. Select mistyped text in a browser, editor, messenger, or document app
+3. Press your configured global shortcut (default: `Ctrl+Alt+Space`)
+4. `lx-switcher` copies the selection, converts the layout, pastes the result back, and restores your previous clipboard text
+
+If you close the main window, the app stays active in the system tray.
+Use the tray menu to reopen the window or quit the app.
+
+You can change the shortcut from the settings modal opened by the gear button.
+
 ## Tests
 
 ```bash
@@ -78,6 +94,15 @@ Debian package will be created in:
 Install locally:
 
 ```bash
+sudo apt install ./src-tauri/target/release/bundle/deb/*.deb
+```
+
+## Update
+
+Build the new `.deb` package, then reinstall it:
+
+```bash
+npm run tauri build
 sudo apt install ./src-tauri/target/release/bundle/deb/*.deb
 ```
 
@@ -124,4 +149,4 @@ src-tauri/
 
 - Current baseline window size: `900x560`
 - Minimum window size: `900x560`
-- UI is intentionally minimal and utility-first
+- Global shortcut support is intentionally `X11`-only in this release
